@@ -1,0 +1,29 @@
+[package]
+name = "pulsenote"
+version = "0.1.0"
+authors = ["GP IT-Tech"]
+edition = "2021"
+description = "Official Rust client for the Pulsenote email API — transactional email, templates and domains."
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/Pulsenote/pulsenote-rust"
+homepage = "https://pulsenote.eu"
+documentation = "https://docs.rs/pulsenote"
+keywords = ["email", "transactional-email", "api-client", "sdk", "pulsenote"]
+categories = ["email", "api-bindings"]
+
+[dependencies]
+serde = { version = "^1.0", features = ["derive"] }
+serde_with = { version = "^3.8", default-features = false, features = ["base64", "std", "macros"] }
+serde_json = "^1.0"
+serde_repr = "^0.1"
+url = "^2.5"
+uuid = { version = "^1.8", features = ["serde", "v4"] }
+chrono = { version = "^0.4",  features = ["serde"] }
+percent-encoding = "^2.3"
+reqwest = { version = "^0.13", default-features = false, features = ["json", "multipart", "query", "form"] }
+
+[features]
+default = ["native-tls"]
+native-tls = ["reqwest/native-tls"]
+rustls = ["reqwest/rustls"]
